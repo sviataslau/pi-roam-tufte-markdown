@@ -2,6 +2,8 @@
 
 A Pi Roam plugin. It draws Markdown in the style of Edward Tufte's handouts, as the Tufte option of Conductor does.
 
+![A Markdown document in the Tufte style: an italic centred section heading over a short rule, justified text, a quotation, lists, a table without boxes, and a code block in Pi Roam's own look](docs/specimen.png)
+
 - Text is set in ET Book, a little larger than the interface.
 - The title is centred. A section heading is italic and centred, over a short rule.
 - Paragraphs are justified where the lines are long enough.
