@@ -1,0 +1,225 @@
+/* Markdown in the style of Edward Tufte's handouts, as Conductor's Tufte option draws it: ET Book type, a centred title,
+ * centred italic section headings over a short rule, justified text, quiet rules and tables. After Tufte CSS (Dave
+ * Liepmann, MIT) and the Tufte style of Superset's Markdown view (MIT), written anew for Pi Roam's Markdown.
+ *
+ * It applies where the page's root says so (`data-tufte`, web.tsx): an agent's answers (`chat`) and Markdown documents
+ * (`documents`). Pi Roam's own Markdown styles are in cascade layers, so these, unlayered, win over them whatever
+ * their selectors. Colours are Pi's tokens, so a theme carries over; code blocks, diagrams and formulas keep their own
+ * look. */
+
+@font-face {
+	font-family: "et-book";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/et-book-roman-old-style-figures.woff") format("woff");
+}
+
+@font-face {
+	font-family: "et-book";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/et-book-display-italic-old-style-figures.woff") format("woff");
+}
+
+@font-face {
+	font-family: "et-book";
+	font-style: normal;
+	font-weight: 500 600;
+	font-display: swap;
+	src: url("./fonts/et-book-semi-bold-old-style-figures.woff") format("woff");
+}
+
+@font-face {
+	font-family: "et-book";
+	font-style: normal;
+	font-weight: 700 900;
+	font-display: swap;
+	src: url("./fonts/et-book-bold-line-figures.woff") format("woff");
+}
+
+:root[data-tufte~="chat"] [data-transcript-markdown],
+:root[data-tufte~="documents"] [data-markdown-documents-text] {
+	--tufte-serif: "et-book", Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
+	--tufte-size: 1.0625rem;
+	--tufte-rule: color-mix(in oklab, var(--semantic-color-text-secondary, currentColor) 40%, transparent);
+	--tufte-faint: color-mix(in oklab, var(--semantic-color-text-secondary, currentColor) 22%, transparent);
+
+	font-family: var(--tufte-serif);
+	font-size: var(--tufte-size);
+
+	/* Everything that holds running text: Pi's own rules set a whole `font` on each of these. */
+	& :is(p, li, blockquote, td, th, dt, dd, summary, figcaption, h1, h2, h3, h4, h5, h6) {
+		font-family: var(--tufte-serif);
+	}
+
+	& :is(p, li, blockquote, td, th, dt, dd, summary) {
+		font-size: var(--tufte-size);
+		line-height: 1.55;
+	}
+
+	& p {
+		margin-block: 0 0.9em;
+		-webkit-hyphens: auto;
+		hyphens: auto;
+	}
+
+	& :is(h1, h2, h3, h4, h5, h6) {
+		color: var(--semantic-color-text-primary, inherit);
+		font-weight: 400;
+		letter-spacing: 0;
+		text-wrap: balance;
+	}
+
+	/* The title: large, plain, centred. */
+	& h1 {
+		margin-block: 1.4em 0.7em;
+		font-size: calc(var(--tufte-size) * 1.9);
+		line-height: 1.15;
+		text-align: center;
+	}
+
+	/* A section: italic, centred, over a short rule. */
+	& h2 {
+		margin-block: 1.7em 0.8em;
+		font-size: calc(var(--tufte-size) * 1.4);
+		font-style: italic;
+		line-height: 1.25;
+		text-align: center;
+	}
+
+	& h2::after {
+		display: block;
+		inline-size: 3.5rem;
+		block-size: 1px;
+		margin: 0.55em auto 0;
+		background: var(--tufte-rule);
+		content: "";
+	}
+
+	& h3 {
+		margin-block: 1.5em 0.5em;
+		font-size: calc(var(--tufte-size) * 1.18);
+		font-style: italic;
+		line-height: 1.3;
+	}
+
+	& :is(h4, h5, h6) {
+		margin-block: 1.3em 0.4em;
+		font-size: calc(var(--tufte-size) * 0.88);
+		letter-spacing: 0.08em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	& :is(h1, h2, h3, h4, h5, h6):first-child {
+		margin-block-start: 0.2em;
+	}
+
+	& :is(strong, b) {
+		font-weight: 700;
+	}
+
+	& :is(em, i) {
+		font-style: italic;
+	}
+
+	/* A quotation: italic, behind a quiet rule, without Pi's large quotation mark. */
+	& blockquote {
+		margin: 1.2em 0;
+		padding-inline-start: 1.2em;
+		border-inline-start: 2px solid var(--tufte-rule);
+	}
+
+	& blockquote::before {
+		content: none;
+	}
+
+	& blockquote :is(p, li) {
+		font-style: italic;
+	}
+
+	& blockquote :is(p, li) :is(em, i) {
+		font-style: normal;
+	}
+
+	& li {
+		margin-block-end: 0.3em;
+	}
+
+	& li > p {
+		margin-block-end: 0.3em;
+	}
+
+	/* Links: the text's own colour, a quiet line under it. */
+	& a {
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-decoration-color: var(--tufte-rule);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	& a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	/* A rule: short and centred. */
+	& hr {
+		inline-size: 40%;
+		block-size: 1px;
+		margin: 2em auto;
+		border: 0;
+		background: var(--tufte-rule);
+	}
+
+	/* A table as in a book: no boxes, a rule under the head and a faint one under each row. */
+	& table {
+		border: 0;
+		border-collapse: collapse;
+		font-family: var(--tufte-serif);
+	}
+
+	& :is(th, td) {
+		padding: 0.4em 0.9em 0.4em 0;
+		border: 0;
+		border-block-end: 1px solid var(--tufte-faint);
+		background: none;
+		font-size: calc(var(--tufte-size) * 0.94);
+		text-align: start;
+		vertical-align: top;
+	}
+
+	& th {
+		border-block-end: 1.5px solid var(--tufte-rule);
+		font-weight: 600;
+	}
+
+	/* Code in a sentence keeps the code face, a little smaller, on a faint ground. */
+	& :not(pre) > code {
+		padding: 0.1em 0.3em;
+		border-radius: 3px;
+		background: var(--tufte-faint);
+		font-family: var(--semantic-font-family-code, ui-monospace, monospace);
+		font-size: 0.82em;
+		font-style: normal;
+	}
+}
+
+/* A document reads as a page: a measure of its own, a little larger. */
+:root[data-tufte~="documents"] [data-markdown-documents-text] {
+	--tufte-size: 1.1875rem;
+
+	max-inline-size: 42rem;
+	margin-inline: auto;
+}
+
+/* Justified where a line is long enough to carry it. */
+@media (min-width: 48rem) {
+	:root[data-tufte~="chat"] [data-transcript-markdown] p,
+	:root[data-tufte~="documents"] [data-markdown-documents-text] p {
+		text-align: justify;
+	}
+}

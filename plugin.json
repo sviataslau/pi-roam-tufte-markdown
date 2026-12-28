@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "markdown.tufte",
+	"version": "0.1.0",
+	"title": "Tufte Markdown",
+	"description": "Draws Markdown in the style of Edward Tufte's handouts, as Conductor's Tufte option does: ET Book type, centred headings, quiet rules. For an agent's answers and for Markdown documents, each switched in your Preferences.",
+	"requires": ["pi.preferences"]
+}
